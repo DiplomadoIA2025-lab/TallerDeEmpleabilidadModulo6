@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 6: Cierre y Próximos Pasos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        .font-mono {
+            font-family: 'Roboto Mono', monospace;
+        }
+        .slide {
+            transition: opacity 0.5s ease-in-out;
+            width: 100%;
+        }
+        .slide-content {
+            animation: fadeIn 0.8s ease-in-out;
+            position: relative;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .nav-btn {
+            background: linear-gradient(90deg, #10b981, #34d399);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(16, 185, 129, 0.4);
+        }
+        .help-btn {
+            position: absolute;
+            top: -20px;
+            right: -10px;
+            background-color: #fbbf24;
+            color: #422006;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 24px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(251, 191, 36, 0.3);
+            transition: transform 0.2s;
+            z-index: 10;
+        }
+        .help-btn:hover {
+            transform: scale(1.1);
+        }
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(15, 23, 42, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 50;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+            pointer-events: none;
+        }
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal-content {
+            background-color: #1e293b;
+            padding: 2rem;
+            border-radius: 12px;
+            max-width: 500px;
+            width: 90%;
+            transform: scale(0.95);
+            transition: transform 0.3s ease-in-out;
+        }
+        .modal-overlay.active .modal-content {
+            transform: scale(1);
+        }
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            background-color: #334155;
+            padding: 0.75rem;
+            border-radius: 8px;
+            transition: background-color 0.2s;
+            cursor: pointer;
+        }
+        .checklist-item.completed {
+            background-color: #166534; /* Green-800 */
+            text-decoration: line-through;
+            color: #d1fae5; /* Green-100 */
+        }
+        .checklist-item input[type="checkbox"] {
+            display: none;
+        }
+        .custom-checkbox {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #64748b;
+            border-radius: 4px;
+            margin-right: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.2s;
+        }
+        .checklist-item.completed .custom-checkbox {
+            background-color: #22c55e; /* Green-500 */
+            border-color: #22c55e;
+        }
+        .custom-checkbox svg {
+            display: none;
+        }
+        .checklist-item.completed .custom-checkbox svg {
+            display: block;
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-white flex flex-col items-center justify-center min-h-screen p-4">
+
+    <div class="w-full max-w-4xl">
+        <!-- Progress Bar -->
+        <div class="w-full bg-slate-700 rounded-full h-2.5 mb-4">
+            <div id="progressBar" class="bg-green-500 h-2.5 rounded-full" style="width: 0%; transition: width 0.5s ease-in-out;"></div>
+        </div>
+
+        <!-- Slides Container -->
+        <div id="slidesContainer" class="bg-slate-800 rounded-lg shadow-2xl p-6 md:p-10 relative min-h-[600px] flex items-center">
+            
+            <!-- Slide 1: Welcome -->
+            <div class="slide">
+                <div class="slide-content text-center">
+                    <button class="help-btn" data-slide="0">?</button>
+                    <span class="text-green-400 font-semibold">Guía de Empleabilidad en IA</span>
+                    <h1 class="text-4xl md:text-5xl font-bold mt-2 mb-4">Módulo 6: Cierre y Próximos Pasos</h1>
+                    <p class="text-slate-400 max-w-2xl mx-auto mb-6">¡Lo lograste! Has completado todo el taller. Ahora tienes un arsenal de herramientas profesionales listo para la acción. Este último módulo es para consolidar tu aprendizaje y darte un plan de ataque claro para conquistar el mercado laboral.</p>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                        <div class="bg-slate-700 p-3 rounded-lg"><span class="text-green-400">✅</span><p>Doc. Maestro</p></div>
+                        <div class="bg-slate-700 p-3 rounded-lg"><span class="text-green-400">✅</span><p>CV para ATS</p></div>
+                        <div class="bg-slate-700 p-3 rounded-lg"><span class="text-green-400">✅</span><p>CV Visual</p></div>
+                        <div class="bg-slate-700 p-3 rounded-lg"><span class="text-green-400">✅</span><p>LinkedIn Pro</p></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 2: Marathon Mindset -->
+            <div class="slide hidden">
+                <div class="slide-content w-full">
+                    <button class="help-btn" data-slide="1">?</button>
+                    <h3 class="text-2xl font-bold text-sky-400 mb-4 text-center">La Mentalidad Correcta: Maratón, no Sprint</h3>
+                    <p class="text-slate-400 mb-6 text-center">La búsqueda de empleo es una prueba de resistencia. Evita el error más común:</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="border border-red-500 bg-red-900/20 p-4 rounded-lg">
+                            <h4 class="text-xl font-bold text-red-400 mb-2">❌ El Enfoque "Escopeta" (Inefectivo)</h4>
+                            <p class="text-slate-300">Enviar 100 CVs genéricos a cualquier oferta que aparezca. Es agotador y tiene una tasa de respuesta bajísima. Desmotiva y quema tu perfil.</p>
+                        </div>
+                        <div class="border border-green-500 bg-green-900/20 p-4 rounded-lg">
+                            <h4 class="text-xl font-bold text-green-400 mb-2">✅ El Enfoque "Francotirador" (Efectivo)</h4>
+                            <p class="text-slate-300">Identificar 5-10 empresas que te apasionan y personalizar tu aplicación para cada una. La calidad de tu esfuerzo supera por mucho la cantidad.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 3: Action Plan -->
+            <div class="slide hidden">
+                 <div class="slide-content w-full">
+                    <button class="help-btn" data-slide="2">?</button>
+                    <h3 class="text-2xl font-bold text-sky-400 mb-4">Tu Plan de Acción para Esta Semana</h3>
+                    <p class="text-slate-400 mb-6">El conocimiento sin acción no sirve de nada. Este es tu desafío. Completa cada paso para empezar a ver resultados.</p>
+                    <div id="checklist" class="space-y-3">
+                        <!-- Checklist items will be injected by JS -->
+                    </div>
+                </div>
+            </div>
+
+             <!-- Slide 4: Beyond Applying -->
+            <div class="slide hidden">
+                 <div class="slide-content w-full">
+                    <button class="help-btn" data-slide="3">?</button>
+                    <h3 class="text-2xl font-bold text-sky-400 mb-4">Más Allá de la Aplicación</h3>
+                    <p class="text-slate-400 mb-6">Una vez que envías tu CV, el trabajo no termina. ¡Empieza el networking inteligente!</p>
+                    <ul class="list-disc list-inside space-y-4 text-slate-300">
+                        <li><strong>Conecta en LinkedIn:</strong> Busca al reclutador o al posible jefe del área en la empresa a la que aplicaste. Envíale una invitación a conectar con un mensaje corto y profesional.</li>
+                        <li><strong>Mantente Activo:</strong> Comparte tus proyectos de GitHub en LinkedIn. Comenta publicaciones relevantes de líderes del sector en Colombia. Demuestra que eres un apasionado y que estás activo en la comunidad.</li>
+                        <li><strong>Sigue Aprendiendo y Construyendo:</strong> Mientras buscas, sigue trabajando en un nuevo proyecto. Esto no solo mejora tus habilidades, sino que te da algo nuevo y emocionante de qué hablar en las entrevistas.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Final Slide -->
+            <div class="slide hidden">
+                <div class="slide-content text-center w-full">
+                    <button class="help-btn" data-slide="4">?</button>
+                    <h1 class="text-4xl font-bold mb-4 text-green-400">¡Estás Más que Preparado/a!</h1>
+                    <p class="text-slate-300 text-lg max-w-2xl mx-auto mb-6">Has hecho el trabajo duro de aprender las habilidades y el trabajo inteligente de aprender a venderlas. Confía en tu proceso, en tu conocimiento y en las herramientas que has construido.</p>
+                    <p class="mt-8 text-yellow-400 font-semibold text-xl">¡Mucho éxito en tu búsqueda! El mercado de Bogotá necesita gente tesa como tú.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Navigation -->
+        <div class="flex justify-between mt-6">
+            <button id="prevBtn" class="bg-slate-600 hover:bg-slate-500 text-white font-bold py-2 px-6 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed">Anterior</button>
+            <button id="nextBtn" class="nav-btn text-white font-bold py-2 px-6 rounded-lg transition-colors">Siguiente</button>
+        </div>
+    </div>
+    
+    <!-- Help Modal -->
+    <div id="helpModal" class="modal-overlay">
+        <div class="modal-content">
+            <h4 id="modalTitle" class="text-2xl font-bold text-yellow-400 mb-4"></h4>
+            <p id="modalText" class="text-slate-300"></p>
+            <button id="closeModalBtn" class="w-full mt-6 bg-yellow-500 hover:bg-yellow-400 text-yellow-950 font-bold py-2 px-4 rounded-lg">¡Entendido!</button>
+        </div>
+    </div>
+
+
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const progressBar = document.getElementById('progressBar');
+        const helpBtns = document.querySelectorAll('.help-btn');
+        const helpModal = document.getElementById('helpModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalText = document.getElementById('modalText');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        
+        let currentSlide = 0;
+        const totalSlides = slides.length;
+
+        const helpContent = [
+            { title: "¡El Último Empujón!", text: "¡Lo lograste, fiera! Llegaste al final. Ya tienes un arsenal completo para conseguir camello. Esto es para celebrar, pero también para coger el último aire antes de la carrera final. ¡Vamos a cerrar con broche de oro!" },
+            { title: "Calidad, no Cantidad", text: "Parce, esto es clave. Mandar hojas de vida a la loca es como repartir volantes en un semáforo, la mayoría termina en la basura. Enfocarse en pocas pero buenas ofertas es como invitar a tomar tinto a la persona que te gusta. ¡Más personal, más efectivo!" },
+            { title: "¡A Moverse!", text: "Este es tu plan de ataque para la semana. ¡Sin excusas! Piense en 5 empresas de Bogotá que le muevan el piso, donde usted diga 'qué chimba camellar allá'. Luego, siga los pasos. Es trabajo, sí, pero es trabajo inteligente que le va a dar resultados." },
+            { title: "El 'Ñapa' del Proceso", text: "Aplicar es solo el primer paso. No se quede esperando a que el teléfono suene. Muestre interés. Busque al de recursos humanos de esa empresa en LinkedIn, agréguelo con un mensaje corto y amable. Siga publicando sus proyectos. ¡Que vean que usted está activo y apasionado!" },
+            { title: "¡Listo el Pollo!", text: "Has hecho todo el trabajo duro. Tienes el conocimiento y ahora tienes las herramientas para venderlo. Confía en tu proceso y en tus habilidades. Bogotá está llena de oportunidades para gente tesa como tú. ¡A romperla y a conseguir ese camello soñado! ¡Mucha suerte!" }
+        ];
+        
+        const checklistItems = [
+            "Identifica 5 empresas en Bogotá donde sueñas trabajar.",
+            "Busca vacantes abiertas y relevantes en esas empresas.",
+            "Usa el 'Prompt Maestro' para personalizar tu CV para cada oferta.",
+            "Aplica a las 5 vacantes con tus CVs optimizados.",
+            "Envía una invitación a conectar en LinkedIn a un reclutador de cada empresa."
+        ];
+
+        function renderChecklist() {
+            const container = document.getElementById('checklist');
+            container.innerHTML = '';
+            checklistItems.forEach((item, index) => {
+                const li = document.createElement('label');
+                li.className = 'checklist-item';
+                li.innerHTML = `
+                    <input type="checkbox" id="task-${index}">
+                    <span class="custom-checkbox">
+                        <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                    </span>
+                    <span>${item}</span>
+                `;
+                container.appendChild(li);
+                li.addEventListener('click', () => {
+                    li.classList.toggle('completed');
+                });
+            });
+        }
+
+        function showSlide(index) {
+            slides.forEach((slide) => slide.classList.add('hidden'));
+            if(slides[index]) {
+                slides[index].classList.remove('hidden');
+                if (index === 2) { // Checklist slide
+                    renderChecklist();
+                }
+            }
+        }
+
+        function updateUI() {
+            const progressPercentage = ((currentSlide + 1) / totalSlides) * 100;
+            progressBar.style.width = `${progressPercentage}%`;
+            prevBtn.disabled = currentSlide === 0;
+
+            if (currentSlide === totalSlides - 1) {
+                nextBtn.innerText = 'Finalizar';
+                 nextBtn.classList.remove('nav-btn');
+                 nextBtn.classList.add('bg-green-600', 'hover:bg-green-500');
+            } else {
+                 nextBtn.innerText = 'Siguiente';
+                 nextBtn.classList.add('nav-btn');
+                 nextBtn.classList.remove('bg-green-600', 'hover:bg-green-500');
+
+            }
+        }
+
+        function openHelpModal(slideIndex) {
+            const content = helpContent[slideIndex];
+            if (content) {
+                modalTitle.innerText = content.title;
+                modalText.innerText = content.text;
+                helpModal.classList.add('active');
+            }
+        }
+
+        function closeHelpModal() {
+            helpModal.classList.remove('active');
+        }
+
+        nextBtn.addEventListener('click', () => {
+            if (currentSlide < totalSlides - 1) {
+                currentSlide++;
+                showSlide(currentSlide);
+                updateUI();
+            } else {
+                // Final action, maybe show a confetti or a final message
+                alert('¡Has completado toda la guía de empleabilidad! ¡Mucho éxito!');
+            }
+        });
+
+        prevBtn.addEventListener('click', () => {
+            if (currentSlide > 0) {
+                currentSlide--;
+                showSlide(currentSlide);
+                updateUI();
+            }
+        });
+
+        helpBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const slideIndex = parseInt(btn.getAttribute('data-slide'));
+                openHelpModal(slideIndex);
+            });
+        });
+
+        closeModalBtn.addEventListener('click', closeHelpModal);
+        helpModal.addEventListener('click', (e) => {
+            if (e.target === helpModal) {
+                closeHelpModal();
+            }
+        });
+
+        // Initial setup
+        showSlide(currentSlide);
+        updateUI();
+    </script>
+</body>
+</html>
